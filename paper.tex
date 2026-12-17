@@ -1,0 +1,460 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype,needspace}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pa}{\mathcal P}
+\newcommand{\id}{\mathrm I}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\Planes}{\mathcal L}
+\hypersetup{pdftitle={Disjoint Pauli spectra with vanishing peaks},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Disjoint Pauli spectra with vanishing peaks\par}
+\vspace{5pt}{\large Zirun Nie\par}
+Qiuzhen College, Tsinghua University\par
+17 December 2026 \quad Version 1.0
+\end{center}
+
+\section*{Abstract}
+Two pure states can have disjoint Pauli spectra away from the identity even when every nontrivial Pauli expectation and every transposed Pauli amplitude is small. We construct triples with this property on every $m\ge12$ qubits. Their largest squared amplitude is $O(2^{-m/2})$. This disproves Ye's unified $\Lambda$-disjointness conjecture. The supports come from binary tilings by graphs of Gold powers. A square root of a quadratic sign controls the transposed amplitudes without changing the tilings. When the two support sizes multiply to the ambient dimension, a counterexample exists precisely from ten qubits on. For a family over a cubic extension we also prove an inverse result. If the overlap averaged over explicit phase choices is $E\le1/64$, the squared distance to a flat vector on a maximal totally singular affine subspace is at most $E$. The constant one is sharp.
+
+\section{Two ways to have a large coefficient}
+
+Take two unit vectors $u,v\in\C^D$, where $D=2^m$. Consider the coefficients $u^*Pu$ and $v^*Pv$ in the Hermitian Pauli basis $\Pa_m=\{\id,X,Y,Z\}^{\otimes m}$. Can the two expansions avoid one another everywhere except at the identity? The pair $\ket{0}^{\otimes m},\ket{+}^{\otimes m}$ does so, where $\ket{+}=(\ket0+\ket1)/\sqrt2$. Its nonzero coefficients come from strings of $Z$ and identity in the first case and of $X$ and identity in the second. They all have modulus one.
+
+There is a second way for a large coefficient to occur. A real unit vector $u$ has $u^T u=1$ even if every nonidentity expectation $u^*Pu$ is small. The example of bent functions in \cite[Section 5]{ye} illustrates the difficulty. Its two projectors have disjoint spectra off the identity and neither vector has a nontrivial Pauli stabilizer, yet a transposed amplitude has modulus one.
+
+In the notation of \cite[eqs.\ (5.15) and (6.4)]{ye}, put
+\begin{align*}
+ C(u,v)&=\sum_{P\in\Pa_m\setminus\{\id\}}\abs{u^*Pu}^2\abs{v^*Pv}^2,\\
+ \lambda(u)&=\max\left\{\max_{P\ne\id}\abs{u^*Pu}^2,\ \max_{P\in\Pa_m}\abs{u^TPu}^2\right\},\\
+ \Lambda(u,v)&=\max\{\lambda(u),\lambda(v)\}.
+\end{align*}
+The first maximum excludes the identity. The second includes it and may equivalently be restricted to $P^T=P$, since skew-symmetric matrices give zero. We call $u,v$ disjoint when $C(u,v)=0$. This refers to the supports of their Pauli coefficients. In fact disjoint vectors satisfy $\abs{u^*v}=D^{-1/2}$.
+
+Ye's Conjecture~1 asks for a constant $\kappa>0$ such that
+\begin{equation}\label{eq:conjecture}
+                  C(u,v)\ \ge\ \kappa\,(1-\Lambda(u,v))^2
+\end{equation}
+for every pair in every dimension. Even the implication $C=0\Rightarrow\Lambda=1$ fails.
+
+\begin{theorem}\label{thm:main}
+For each $m\ge12$ there are three unit vectors on $m$ qubits, pairwise disjoint, each with $\lambda\le1/4$. They can be chosen with
+\[
+             \lambda\le 32\sqrt{2}\,2^{-m/2} \qquad (m\ge36).
+\]
+When $m=4n$ with $n\ge3$ odd, the construction gives $\lambda=4\,2^{-m/2}$. In particular, already at $m=12$ we have $C=0$ and $\Lambda=1/16$.
+\end{theorem}
+
+The separation of the two maxima is useful. If two supports tile the binary space, one can change every phase on either support freely while preserving disjointness. With equal positive entries on each support the transposed peak is exactly one. We choose the phases so that their squares introduce one more quadratic form into a character sum. This keeps all transposed coefficients as small as the largest nontrivial ordinary coefficient.
+
+The same construction gives $q-1$ states of peak $q/N$ in dimension $N^2$ for $N=q^n$, $q$ a power of four and $n\ge3$ odd. Among vectors supported on at most $N$ positions, a packing bound permits at most $q$ such states. For $n=3$ we describe the obstruction to adding one more. Section~\ref{sec:energy} quantifies why these examples leave open the underlying question about the minimum Pauli fourth moment.
+
+\section{The least possible support product}
+
+Label the computational basis by $G=\F_2^m$. Write $\widehat G$ for its characters, with trivial character $1$. Up to a scalar of modulus one the Paulis act by
+\[
+          (P_{h,\chi}u)(x)=\chi(x)u(x+h),
+          \qquad h\in G,\quad \chi\in\widehat G .
+\]
+We use these representatives inside absolute values. For any $p:G\to\C$ put $\widehat p(\chi)=\sum_x p(x)\chi(x)$. Thus
+$\sum_\chi|\widehat p(\chi)|^2=D\sum_x |p(x)|^2$.
+For two nonempty sets $A,B$ we write $A\oplus B=G$ if every $h\in G$ has a unique representation as $a+b$, $a\in A$, $b\in B$. A unit vector is flat on $A$ if its modulus is $\abs A^{-1/2}$ on $A$ and zero elsewhere.
+
+\begin{proposition}\label{prop:tile}
+If $C(u,v)=0$ and $A,B$ are the computational supports of $u,v$, then $|A|\,|B|\ge D$. At equality, disjointness is equivalent to
+\[
+             A\oplus B=G,\qquad u,v\text{ flat on }A,B\text{ respectively}.
+\]
+For such a tiling, $\abs{u^*P v}=D^{-1/2}$ for every $P\in\Pa_m$ and all choices of phases.
+\end{proposition}
+
+\begin{proof}
+Let $p=|u|^2$ and $p'=|v|^2$ be probability masses. At $h=0$ the ordinary coefficients are $\widehat p,\widehat {p'}$. Disjointness makes their product vanish off the trivial character. Hence the convolution $p*p'$ equals $1/D$ everywhere. Each group element must occur at least once as a sum from $A$ and $B$. At equality each occurs once, so $p(a)p'(b)=1/D$ for every $a,b$. Fixing one variable at a time gives flatness.
+
+Conversely, such a tiling and flatness give uniform convolution. For $h\ne0$, at most one of $A\cap(A+h)$ and $B\cap(B+h)$ is nonempty. Otherwise $a+b=(a+h)+(b+h)$ gives two representations. All products in $C$ therefore vanish. In the cross coefficient for a given $h,\chi$, exactly one summand survives and has modulus $1/\sqrt D$.
+\end{proof}
+
+For later use, the converse from flat cross coefficients is valid without any support restriction. Indeed Pauli orthogonality gives
+\begin{equation}\label{eq:cross}
+              D\abs{u^*P_s v}^2=\sum_{r} \epsilon(s,r)(u^*P_r u)(v^*P_r v),
+\end{equation}
+where the representatives here are Hermitian and $\epsilon(s,r)$ is the commutation sign. Expand $vv^*$ in the Pauli basis and conjugate by $P_s$ to obtain the formula. The signs form a character table, since each nonidentity Pauli anticommutes with some Pauli. Fourier inversion shows that the left side is identically one exactly when $C=0$. See also \cite[Theorem 5.1]{ye}.
+
+\begin{corollary}\label{cor:threshold}
+For $m\ge1$, a pair with $|A|\,|B|=2^m$, $C=0$ and $\Lambda<1$ exists precisely when $m\ge10$.
+\end{corollary}
+\begin{proof}
+If $A$ lies in an affine hyperplane, some nontrivial character is constant on it and the ordinary peak is one. Both factors must therefore span $G$ affinely. After independent translations to include zero this is a full-rank binary tiling. By the classification completed by Östergård and Vardy \cite{ov}, such tilings exist precisely for $m\ge10$.
+
+Conversely, take any such tiling and choose independent uniform phases at its points. Full affine span excludes ordinary peaks of one at zero shift. For a nonzero shift the triangle bound is strict unless the shift preserves the support. If it does, ordinary equality would require the two directed phase ratios from one two-cycle to agree up to a fixed sign. This has probability zero. For the transpose at shift zero, two independent squared phases already exclude equality almost surely. At a support-preserving nonzero shift use phase products from two disjoint cycles. These exist because each spanning support has at least $m+1$ points. There are only finitely many rows to exclude.
+\end{proof}
+
+\begin{proposition}\label{prop:pack}
+Suppose $M$ pairwise disjoint vectors in dimension $D=N^2$, $N>1$, each have at most $N$ nonzero entries and peak at most $L$. Then
+\[
+                   M(N-1)\le (D-1)L .
+\]
+In particular $M\le q$ when $L=q/N$ and $1\le q<N$ is an integer.
+\end{proposition}
+\begin{proof}
+Each probability mass $p$ contributes $D\sum_x p(x)^2-1\ge N-1$ in squared nonconstant Fourier coefficients. At each character at most one vector contributes, and its contribution is at most $L$. For the last assertion use $M\le q+q/N$.
+\end{proof}
+
+\section{A family with small peaks}\label{sec:family}
+
+Fix $k\ge1$ and odd $n\ge3$. Throughout this section put
+\[
+ t=2^k,\qquad q=t^2,\qquad N=q^n,\qquad K=\F_N,\qquad L=\F_{t^n}.
+\]
+Write $\rho x=x^t$ on $K$ and $\bar x=\rho^n x$. Write $\Tr_E$ for the absolute trace from a binary field $E$, and $\Tr_{E/F}$ for relative trace. Use the additive group $G=K\times K$. This is a register of $4kn$ qubits. For each $c\in\F_q^\times$ define
+\begin{equation}\label{eq:states}
+ A_c=\{(x,cx^{q+1}):x\in K\},\qquad
+ u_c=\frac1{\sqrt N}\sum_{x\in K}i^{\Tr_L(x\bar x)}\ket{x,cx^{q+1}} .
+\end{equation}
+A binary exponent of $i$ is lifted to $0$ or $1$.
+
+\begin{theorem}\label{thm:family}
+The $q-1$ vectors in \eqref{eq:states} are pairwise disjoint and
+$\lambda(u_c)=q/N$ for every $c$.
+\end{theorem}
+
+\subsection{Which shifts occur?}
+
+For $h=(a,b)$ let $r_c(h)=|A_c\cap(A_c+h)|$. If $a=0$ the only possible shift is zero. For $a\ne0$ the equation
+\[
+ b=c\big((x+a)^{q+1}+x^{q+1}\big)
+\]
+becomes $b/(ca^{q+1})=1+y^q+y$ with $y=x/a$. The map $y\mapsto y^q+y$ has kernel $\F_q$ and image the trace-zero hyperplane over $\F_q$. As $\Tr_{K/\F_q}(1)=1$,
+\begin{equation}\label{eq:shift}
+ r_c(a,b)=
+ \begin{cases}
+ q&\text{if }\Tr_{K/\F_q}(b/a^{q+1})=c,\\
+ 0&\text{otherwise}.
+ \end{cases}
+\end{equation}
+This partitions the occurring nonzero shifts by slope. In particular, for $c\ne d$ the addition map on $A_c\times A_d$ is injective and hence bijective. The bijection also follows from Wang and Zheng's result for the Gold power \cite[Theorem 9]{wz}, applied to the ratio $d/c$. We use the multiplicities in \eqref{eq:shift} as well.
+
+By Proposition~\ref{prop:tile} disjointness is now independent of the phases. At any nonzero shift, ordinary and transposed amplitudes are at most $q/N$ in modulus. We need a bound of $\sqrt{q/N}$ at zero shift. In the ordinary case the phase cancels. In the transpose case the phase is squared, and the exponent $x\bar x$ in \eqref{eq:states} becomes essential.
+
+\subsection{Three consecutive Frobenius powers}
+
+Here is the rank estimate we need, in a form that also allows extra registers. For a quadratic form $Q$ over $\F_2$, write $\rad Q$ for the kernel of the bilinear form $Q(x+y)+Q(x)+Q(y)$. With $b\in K$ and $\alpha\in L$, put
+\[
+           Q_{b,\alpha}(x)=\Tr_K(bx^{q+1})+\Tr_L(\alpha x\bar x).
+\]
+The first bound below is the generalized Kasami rank bound of Luo, Tang and Wang \cite[Lemma 3(i)]{ltw}. Their parameters $(n,m,k)$ are $(2kn,kn,2k)$ here, so $d=d'=k$. We include a short proof because the same argument handles five consecutive powers in the extension to other register sizes.
+
+\begin{lemma}\label{lem:rad}
+For $(b,\alpha)\ne(0,0)$ the radical of $Q_{b,\alpha}$ has size at most $q$. It has size exactly $q$ when $b\ne0$ and $\alpha=0$. More generally, if $(b,\alpha,g)\ne(0,0,0)$, the form
+\[
+        Q_{b,\alpha}(x)+\Tr_K\big(g x\,\rho^{n-4}x\big),\qquad g\in K,
+\]
+has radical of size at most $t^4$. Powers of $\rho$ are read modulo $2n$.
+\end{lemma}
+
+\begin{proof}
+For an automorphism $\sigma$ with fixed field $F$, a nonzero expression
+$\sum_{j=0}^s a_j\sigma^j(x)$ with $a_s\ne0$ has kernel of dimension at most $s$ over $F$. For $s=0$ this is immediate. If $u$ is a nonzero root, substitute $x=uy$. The new coefficients sum to zero. Replacing each $\sigma^j(y)-y$ by
+$\sum_{\ell=0}^{j-1}\sigma^\ell(\sigma(y)-y)$ gives an expression of order $s-1$ in $\sigma(y)-y$. Induction and $\ker(\sigma-1)=F$ prove the bound.
+
+Using the pairing $(z,y)\mapsto \Tr_K(zy)$, the polar map of $Q_{b,\alpha}$ is
+\begin{equation}\label{eq:polar}
+          x\longmapsto b\rho^2 x+\rho^{-2}(bx)+\alpha\rho^n x .
+\end{equation}
+For the norm term use $\Tr_{K/L}(\alpha\bar x y)=\alpha(\bar x y+x\bar y)$. The pairing is nondegenerate. The three exponents $2,n,2n-2$ are consecutive along a step of $n-2$. Since
+$\gcd(n-2,2n)=\gcd(n-2,4)=1$, the automorphism $\sigma=\rho^{n-2}$ has fixed field $\F_t$. Apply the bound of order two to the variable $\rho^2 x$. The added term contributes exponents $n-4$ and $n+4$ modulo $2n$. Together the five exponents are
+\[
+             n+j(n-2)\pmod {2n},\qquad -2\le j\le2 .
+\]
+They are distinct. After changing the initial variable as before the bound of order four applies.
+
+When $\alpha=0$ and $b\ne0$, the kernel in \eqref{eq:polar} is also the radical of the alternating $\F_q$-bilinear form
+\[
+     (x,y)\longmapsto\Tr_{K/\F_q}\big(bx^q y+bxy^q\big).
+\]
+It has positive dimension because $n$ is odd and alternating forms have even rank. The upper bound $q$ forces dimension one over $\F_q$.
+\end{proof}
+
+For completeness, let $W_Q(\ell)=\sum_{x\in K}(-1)^{Q(x)+\ell(x)}$ for any binary linear functional $\ell$. Squaring and writing the two summation variables as $x,x+h$ gives
+\begin{equation}\label{eq:walsh}
+       |W_Q(\ell)|^2=N\sum_{h\in\rad Q}(-1)^{Q(h)+\ell(h)}
+                      \ \in\ \{0,N|\rad Q|\}.
+\end{equation}
+Indeed the inner character sum over $x$ vanishes off the radical, and $Q$ restricts to a linear functional on it. A linear extension of this restriction attains the nonzero value.
+
+\begin{proof}[Proof of Theorem~\ref{thm:family}]
+A diagonal character restricts on $A_c$ to
+$(-1)^{\ell(x)+\Tr_K(bx^{q+1})}$ with $b$ arbitrary, since $c\ne0$. Its ordinary coefficient is $W_{Q_{b,0}}(\ell)/N$. For $b=0$ the nonidentity coefficients vanish. For $b\ne0$ the maximum squared modulus over $\ell$ is $q/N$. The transpose replaces $0$ by $1$ in the second parameter, giving $W_{Q_{b,1}}(\ell)/N$, whose squared modulus is at most $q/N$. The shift bound \eqref{eq:shift} gives at most $(q/N)^2$ for all remaining squared moduli.
+\end{proof}
+
+\section{Filling the gaps between register sizes}\label{sec:extension}
+
+Tensoring all the vectors with the same auxiliary state would introduce shared Pauli coefficients. Even if one used mutually unbiased bases, a fixed basis vector in each extra register would have peak one. We instead let the extra label depend on the point of the graph.
+
+Take $k=1$, so $q=4$, $N=4^n$. Let $0\le r\le7$. Regard $L\times K$ as a binary space of dimension $3n$. Choose $(\alpha_j,g_j)$, $1\le j\le r$, so that
+\[
+              (1,0),(\alpha_1,g_1),\ldots,(\alpha_r,g_r)
+\]
+are linearly independent over $\F_2$. When $r<n$, choose all $g_j=0$. Define
+\[
+  b_j(x)=\Tr_L(\alpha_j x\bar x)+\Tr_K(g_j x\,\rho^{n-4}x),
+  \qquad b(x)=(b_1(x),\ldots,b_r(x)).
+\]
+For each of the three slopes first form
+\[
+   v_c=\frac1{\sqrt N}\sum_x i^{\Tr_L(x\bar x)}\ket{x,cx^5}\otimes\ket{b(x)} .
+\]
+Assign the three matrices
+\[
+      \id,\qquad H=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},
+      \qquad SH,\quad S=\begin{pmatrix}1&0\\0&i\end{pmatrix}
+\]
+bijectively to the slopes, writing $U_c$ for the assigned matrix. Set $w_c=(\id\otimes U_c^{\otimes r})v_c$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The columns of the three matrices are eigenbases of $Z,X,Y$ and every Pauli permutes each basis up to phases. Any two columns from different bases have inner product of modulus $1/\sqrt2$. In a cross coefficient of $w_c,w_d$ with $c\ne d$, the first $4n$ qubits leave exactly one pair of summation indices by the tiling. The last $r$ give modulus $2^{-r/2}$, regardless of the two additional labels. Hence the cross modulus is $1/(N2^{r/2})$ for every Pauli. Equation~\eqref{eq:cross} gives disjointness.
+
+For each of these matrices $U$, both $U^*PU$ and $U^TPU$ run through Paulis up to phases as $P$ does. Indeed, $U^TU$ is a Pauli and $U^TPU=(U^TU)(U^*PU)$. Ordinary conjugation also fixes the identity. Thus $\lambda(w_c)=\lambda(v_c)$.
+
+A nonzero shift of the first register leaves at most four summands. A shift only on the extra register leaves none. At zero shift write $s\in\F_2^r$ for the extra character and put $\epsilon=0$ for ordinary coefficients and $\epsilon=1$ for transposed ones. The quadratic part of the sum in \eqref{eq:walsh} has parameters
+\[
+          b'\in K,\qquad
+          (\alpha,g)=\epsilon(1,0)+\sum_{j=1}^r s_j(\alpha_j,g_j).
+\]
+If these parameters all vanish, independence gives $\epsilon=0$ and $s=0$. The only surviving linear sum in that case is the excluded identity. Lemma~\ref{lem:rad} gives
+\[
+         \lambda(w_c)\le
+         \begin{cases}
+             4/N & r<n,\\
+             16/N & r\ge n .
+         \end{cases}
+\]
+For $r<n$ equality follows by using $s=0$ and the attaining ordinary row of Theorem~\ref{thm:family}.
+
+Every $m\ge12$ has a unique expression $m=4n+r$ with $n\ge3$ odd and $0\le r\le7$. Even $16/N$ is at most $1/4$. For $m\ge36$ we have $n\ge9$, hence $r<n$ and $4/N=4\cdot 2^{r/2}2^{-m/2}\le32\sqrt2\,2^{-m/2}$.
+\end{proof}
+
+\section{The states disjoint from a whole family}\label{sec:partners}
+
+We return to $n=3$ with arbitrary $k\ge1$. Thus $N=q^3$. There is a geometric constraint on any further state disjoint from all $q-1$ vectors in \eqref{eq:states}. In the sparse setting it prevents even one more small-peak vector. For general states we will vary the phases on the same supports and obtain a stability theorem with an absolute constant.
+
+\subsection{A quadratic form on the space of shifts}
+
+On the six-dimensional $\F_q$-space $G=K\times K$ put
+\[
+             R(a,b)=\Tr_{K/\F_q}(b\,a^{q^2}) .
+\]
+This is a quadratic form over $\F_q$. Its polar form $B$ is nondegenerate by the trace pairing and bijectivity of the $q^2$-power map. A subspace on which $R$ vanishes identically is called totally singular. Such a subspace $V$ lies in $V^\perp$ for $B$, so $\dim V\le3$. Equality is possible, for instance for $K\times\{0\}$. Write $\Planes$ for the affine translates of the totally singular three-dimensional subspaces.
+
+For $a\ne0$ we have
+\[
+     R(a,b)=\operatorname{Norm}_{K/\F_q}(a)\,\Tr_{K/\F_q}(b/a^{q+1}).
+\]
+Thus a nonzero shift occurs in one of the $A_c$ precisely when $R(a,b)\ne0$, and then it occurs for exactly one slope. Every $T\in\Planes$ tiles with every $A_c$ by disjointness of their nonzero differences and the equality of their sizes to $N$.
+
+Conversely, if all differences of a set $S$ are singular, translate one point to zero. All translated points are singular and pairwise orthogonal by polarization. Their $\F_q$-span is totally singular. In particular, $|S|\le N$, with equality only for $S\in\Planes$.
+
+\begin{corollary}\label{cor:maximal}
+Fix any one flat vector on each $A_c$. A unit vector on at most $N$ positions is disjoint from all of them precisely when it is flat on some $T\in\Planes$. Every such vector has peak one.
+\end{corollary}
+\begin{proof}
+Proposition~\ref{prop:tile} forces the vector to be flat on a set of size $N$ tiling with every $A_c$. Its differences must all be singular. The converse follows from the tilings just proved. A nontrivial character trivial on the direction space of $T$ gives an ordinary coefficient of modulus one.
+\end{proof}
+
+\subsection{A finite test with no support assumption}
+
+The purpose of varying phases is to prevent cancellation within one of the $q$-point intersections in \eqref{eq:shift}. We do this while preserving the peak exactly. Fix a binary basis of $K$. For $s\in K$ let $M_s$ be the symmetric binary matrix of $(x,y)\mapsto\Tr_K(sxy)$. For coordinates $x_j\in\{0,1\}$ set
+\[
+ d_s(x)=\sum_j (M_s)_{jj}x_j+2\sum_{i<j}(M_s)_{ij}x_i x_j\pmod4,
+ \qquad \zeta_s(x)=i^{d_s(x)} .
+\]
+Expanding binary addition as $x_j+y_j-2x_jy_j$ gives
+\begin{equation}\label{eq:lift}
+            \zeta_s(x+a)=\zeta_s(x)\zeta_s(a)(-1)^{\Tr_K(sax)} .
+\end{equation}
+In particular $\zeta_s^2$ is a character. Multiply the summand indexed by $x$ in \eqref{eq:states} by $\zeta_s(x)$ to obtain $u_{c,s}$. Ordinary diagonal coefficients are unchanged, the transposed ones are permuted, and the shift bound is unchanged. Thus $\lambda(u_{c,s})=q/N$. Any two vectors from different slopes are disjoint. We test against several variants of each slope without requiring disjointness within a slope.
+
+For a unit vector $v$ define
+\[
+    E(v)=\frac1{(q-1)N}\sum_{c\in\F_q^\times}\sum_{s\in K} C(v,u_{c,s}).
+\]
+Let $p(x)=|v(x)|^2$ on $G$, take independent $X,Y$ of law $p$, and set $\beta=\Pr(R(X+Y)\ne0)$. All distances below use the ordinary Euclidean norm on complex vectors.
+
+\begin{theorem}\label{thm:inverse}
+For every unit vector $v$ we have
+\begin{equation}\label{eq:test}
+           E(v)=N\sum_x p(x)^2-1+\frac{2q}{q-1}\,\beta,
+           \qquad \frac{q}{q-1}\,\beta\le E(v).
+\end{equation}
+If $E=E(v)\le 1/64$, there is $T\in\Planes$ with $p(G\setminus T)\le 2E/3$ and a flat unit vector $w$ on $T$ such that
+\[
+                \|v-w\|_2^2\le E,\qquad
+                \lambda(v)\ge(1-4E/3)^2.
+\]
+Consequently the common disjoint partners of all the $u_{c,s}$ are exactly the flat vectors on members of $\Planes$, with arbitrary phases.
+\end{theorem}
+
+\begin{proof}
+Write $u_A$ for uniform probability on $A$ and
+$\chi^2(\nu\|u_G)=D\sum_z(\nu(z)-1/D)^2$. The diagonal part of $C(v,u_{c,s})$ is
+\[
+             D_c=\chi^2(p*u_{A_c}\|u_G)
+\]
+by Parseval. Expanding the convolution square gives
+\[
+         1+D_c=\frac D{N^2}\sum_{x,y}p(x)p(y)r_c(x+y).
+\]
+Since $D=N^2$, averaging over $c$ gives $N\sum p^2-1+q\beta/(q-1)$ for the diagonal part.
+
+For a nonzero shift $h=(a,b)$ with $r_c(h)>0$, the ordinary coefficient of $u_{c,s}$ has the form
+\[
+      \frac{\zeta_s(a)}N
+          \sum_{x\in I_c(h)} \gamma_x\,(-1)^{\Tr_K(sax)},\qquad |\gamma_x|=1,
+\]
+by \eqref{eq:lift}. Here $I_c(h)$ is the set of the $q$ first coordinates in $A_c\cap(A_c+h)$ and the $\gamma_x$ may depend on the character but are independent of $s$. Since $a\ne0$, averaging its squared modulus over $s$ gives $q/N^2$. For the test vector, Parseval gives
+\[
+      \sum_{\chi\in\widehat G}\abs{v^*P_{h,\chi}v}^2
+                     =D\sum_z p(z)p(z+h).
+\]
+Each nonsingular shift belongs to exactly one slope. The averaged contribution of nonzero shifts is therefore $q\beta/(q-1)$. Adding the diagonal contribution proves \eqref{eq:test}, including the inequality since all $D_c\ge0$.
+
+Fix $c$ with $D_c\le E$ and put $\nu=p*u_{A_c}$. By Cauchy--Schwarz,
+$\|\nu-u_G\|_{\TV}\le\sqrt E/2$. Every affine subspace $S$ of dimension at most two satisfies
+\begin{equation}\label{eq:plane}
+       p(S)\le\nu(S+A_c)\le \frac{|S|N}{D}+\frac{\sqrt E}{2}
+                               \le\frac1q+\frac{\sqrt E}{2}\le\frac5{16}.
+\end{equation}
+
+Call $x$ good if $\Pr(R(x+Y)\ne0)\le2\beta$. The good set has mass at least $1/2$, also when $\beta=0$. Choose four affinely independent good points whose pairwise differences are singular. Indeed, after at most three choices, discarding all bad differences with earlier choices costs at most $6\beta$. The affine span of the chosen points costs at most $5/16$ by \eqref{eq:plane}. The remaining good mass is positive since $1/2-6/64-5/16>0$.
+
+Their affine span is a member $T=x_0+V$ of $\Planes$. A point at singular difference from all four lies in $T$. To see this, translate $x_0$ to zero and polarize against the other three points. The translated point lies in $V^\perp=V$. Thus $e=p(G\setminus T)\le8\beta\le1/8$. For $x\notin T$, the equation $R(x+y)=0$ in $y\in T$ defines an affine two-dimensional subspace, since $B(x+x_0,\cdot)$ is nonzero on $V$. Put $a=1-1/q\ge3/4$. Applying \eqref{eq:plane} once more and counting both orders of a crossing pair gives
+\[
+     \beta\ge2e(a-e-\sqrt E/2)\ge2e(a-3/16)\ge\tfrac32 ae.
+\]
+By \eqref{eq:test}, $e\le 2E/3$.
+
+Take $w$ flat on $T$ with phases matching $v$ wherever possible. The factor $3/2$ above pays for both the mass outside $T$ and the loss of mass inside. Indeed
+\begin{align*}
+ \|v-w\|_2^2
+ &=e+\sum_{\ell\in T}(\sqrt{p(\ell)}-N^{-1/2})^2\\
+ &\le e+N\sum_{\ell\in T}(p(\ell)-1/N)^2\\
+ &\le 3e+N\sum_{\ell\in G}p(\ell)^2-1
+   = E+3e-2\beta/a\le E .
+\end{align*}
+A nontrivial character constant on $T$ gives a coefficient of modulus at least $1-2e$. The equality statement follows from the case $E=0$ and the tilings.
+\end{proof}
+
+\head{Sharpness.}
+Delete one point from a member of $\Planes$ and let $v$ be flat on the remaining $N-1$ points. Then $\beta=0$ and $E=1/(N-1)$. The largest possible modulus of the inner product with a flat vector on a member of $\Planes$ is $\sqrt{1-1/N}$, by counting common positions. Thus the best squared distance divided by $E$ is
+\[
+             2(N-1)\big(1-\sqrt{1-1/N}\big)\longrightarrow1.
+\]
+The constant one is optimal even for arbitrarily small average overlap. The smallness hypothesis matters. For uniform $p$ on all of $G$, equation \eqref{eq:shift} gives $\beta=(1-1/N)(1-1/q)$ and $E=1-1/N$, while the best squared distance is $2-2/\sqrt{N}$.
+
+\subsection{One vector per slope}
+
+For exact disjointness, independent phase choices give a single family with the same classification of partners. This version does not require averaging a test.
+
+\begin{proposition}\label{prop:generic}
+For almost every choice of phases of one flat vector on each $A_c$, the common disjoint partners among all unit vectors are exactly the flat vectors on the members of $\Planes$. Such families exist with all peaks at most $q/N+\varepsilon$ for every $\varepsilon>0$. For all sufficiently large $q$ one may take $\varepsilon=0$.
+\end{proposition}
+\begin{proof}
+For any occurring nonzero shift and character the ordinary coefficient is a nonzero Laurent polynomial in the independent phases. Distinct directed edges give distinct monomials. A nonzero Laurent polynomial vanishes on a Haar-null subset of the torus, by induction and the one-variable root bound. Thus almost surely every such coefficient is nonzero simultaneously. For a common partner all its ordinary coefficients at nonsingular shifts must then vanish. Parseval as above gives $\beta=0$. The support lies in a translate of a totally singular space, so Corollary~\ref{cor:maximal} applies. Continuity at \eqref{eq:states} gives the assertion with $\varepsilon>0$.
+
+With independent uniform phases, the unnormalized transpose sum at each diagonal row is a sum of $N$ independent uniform unit complex numbers. Each real or imaginary part has exponential moment at most $\cosh(s)\le e^{s^2/2}$ by symmetry and boundedness. Applying the exponential bound to both tails of both parts, the probability that the modulus exceeds $\sqrt{qN}$ is at most $4e^{-q/4}$. A union bound over $(q-1)N^2$ rows tends to zero since $N=q^3$. All other required bounds hold for every phase choice.
+\end{proof}
+
+\section{Why the fourth moment stays large}\label{sec:energy}
+
+The motivation for \eqref{eq:conjecture} in \cite{ye} is a lower bound for a sum of two quantities. One is the overlap $C$. The other involves the individual fourth moments
+\[
+        F(u)=\sum_{P\in\Pa_m}|u^*Pu|^4,\qquad
+        J(u,v)=\frac{F(u)+F(v)}8+\frac54(1+C(u,v)).
+\]
+A bound keeping $J$ uniformly above two in large dimensions would have consequences for the maximum stabilizer Rényi entropy \cite{e28,ye}. While \eqref{eq:conjecture} fails, the supports that make it fail here have a substantial cost in $F$.
+
+\begin{proposition}\label{prop:energy}
+If $u$ is flat on a set $A$ of size $M$ in dimension $D$, and $r(h)=|A\cap(A+h)|$, then
+\[
+ F(u)\ \ge\ \frac D{M^2}
+   \left(1+\frac2{M^2}\sum_{h\ne0}r(h)^2\right)
+   \ \ge\ \frac D{M^2}\left(5-\frac4M\right).
+\]
+For the graphs of \eqref{eq:states} one has $F(u_c)\ge 1+2q(1-1/N)$ for all phases.
+\end{proposition}
+\begin{proof}
+The contribution at zero shift is the squared Fourier mass of the convolution of the uniform law on $A$ with itself. It equals $D\sum_h r(h)^2/M^4$. For each $h\ne0$, Parseval gives a sum of squared moduli $D r(h)/M^2$ over the $D$ characters. Their fourth powers sum to at least $D r(h)^2/M^4$ by Cauchy--Schwarz. Now $r(0)=M$, $\sum_{h\ne0}r(h)=M(M-1)$ and each nonzero shift pairs the intersection into two-cycles. Thus $r(h)^2\ge2r(h)$ there. For the graphs \eqref{eq:shift} gives $r(h)^2=q r(h)$ there.
+\end{proof}
+
+For example, the twelve-qubit pair has $F(u_c)\ge71/8$ and $J\ge111/32$. The extension in Section~\ref{sec:extension} also has large fourth moments, since before the local basis change its support has size $N$ in dimension $2^rN^2$, and conjugation permutes Pauli rows. Thus the failure of \eqref{eq:conjecture} concerns the proposed overlap bound. The minimum of $F$ in Open Quantum Problem E28 remains a separate question.
+
+\section{The twelve-qubit witness}
+
+For $q=4,n=3$ represent $K$ by $\F_2[z]/(z^6+z+1)$ and encode the coefficient of $z^j$ by bit $j$ starting at zero. The three slopes are $1,59,58$. The exponent in \eqref{eq:states} is $x^9+x^{18}+x^{36}$ in this field. For each slope the support has 64 points and 1008 nonzero shifts. The ordinary diagonal Walsh sums away from the identity have nonzero magnitude 16. The transposed diagonal sums have magnitudes $0,8,16$ with multiplicities $1728,1792,576$. The included integer calculation checks these numbers for all three slopes.
+
+For the extra qubits in Section~\ref{sec:extension}, take $z^9,z^{18}$ as the first two $\alpha_j$ with $g_j=0$. For the next five take $\alpha_j=0$ and $g_j=1,z,z^2,z^3,z^4$ in order. The computation finds peak $1/16$ at 12 through 14 qubits and $1/4$ at 15 through 19 qubits.
+
+The accompanying Lean proof takes the first two support tables and their common sign table as data. It proves the qualitative counterexample independently of the finite-field rank estimate. The tables certify the disjoint nonzero shifts, affine spanning, and the absence of a nonzero period. An ordinary diagonal row of modulus one would have to be constant on a spanning support. For a transposed row the squared phase would have to agree there with a character, since both equal one at the origin. Yet the graph points indexed by $1,59$ add to the point indexed by $58$, and all three squared phases are $-1$. A character cannot have these three values. The formal conclusion is that no positive constant in \eqref{eq:conjecture} works even on this one register. The numerical value $1/16$, the infinite families and the stability statements are proved in the text.
+
+\section*{Acknowledgment}
+Astra, an OpenAI AI assistant, identified Ye's conjecture, found the constructions and proofs, compared them with the literature, wrote the manuscript, and implemented and ran the arithmetic and Lean checks. Ye's separation of the ordinary and transposed obstructions motivated the choice of phases.
+
+\needspace{19\baselineskip}
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{ltw}
+J. Luo, Y. Tang and H. Wang,
+\emph{Cyclic codes and sequences: the generalized Kasami case},
+\href{https://arxiv.org/pdf/0902.4510v1}{arXiv:0902.4510v1} (2009), Lemma 3, p.~9.
+
+\bibitem{e28}
+Open Quantum Problems,
+\emph{Maximal stabilizer Rényi entropy without a Weyl--Heisenberg SIC},
+\href{https://openquantumproblems.com/p/E28}{Problem E28}.
+
+\bibitem{ov}
+P.~R.~J. Östergård and A. Vardy,
+\emph{Resolving the existence of full-rank tilings of binary Hamming spaces},
+SIAM J. Discrete Math. \textbf{18} (2004), 382--387.
+\href{https://doi.org/10.1137/S0895480104435804}{doi:10.1137/S0895480104435804}.
+
+\bibitem{wz}
+X. Wang and D. Zheng,
+\emph{Several classes of PcN power functions over finite fields},
+Discrete Appl. Math. \textbf{322} (2022), 171--182.
+\href{https://doi.org/10.1016/j.dam.2022.08.022}{doi:10.1016/j.dam.2022.08.022}.
+Theorem numbering follows \href{https://arxiv.org/pdf/2104.12942v1}{arXiv:2104.12942v1}.
+
+\bibitem{ye}
+Z. Ye, \emph{Asymptotic multi-qubit magic, structural barriers to Welch-bound saturation, and Pauli-slicing renormalization},
+manuscript dated 28 November 2026,
+\href{https://github.com/LingyeNBird/asymptotic-multiqubit-magic/blob/67ba604a38a0d52b3bfa2cc7adcfa16279914311/paper/main.pdf}{revision 67ba604 of 15 December 2026}.
+Conjecture 1, p.~34.
+\end{thebibliography}
+\end{document}

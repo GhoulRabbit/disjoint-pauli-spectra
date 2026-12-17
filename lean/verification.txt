@@ -1,0 +1,53 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Mathlib pin in lakefile.toml. Fresh build with -DwarningAsError=true.
+Only the named mathematical statements below are checked.
+
+Disjoint/Six.lean  SHA-256 fb78a3b7bf54645e8956b33fb5eec22b5d020244f1339e0b53c8f325746f1de9
+Disjoint/Peaks.lean  SHA-256 391dab2c4f3cc8016ac9cea5d7a5c39b004d19c04a1f422d1d76c0c2b8cb40b4
+Disjoint/Diagonal.lean  SHA-256 4823bb5482cf65ab2a11bafb06277b920e1a4ffac752a7a4bc312f67aa7f9e18
+Disjoint/Example.lean  SHA-256 3f970287fa836caf3b1669593b8ad4c63968f5be36ebca1a66cdc17abae10351
+Disjoint.lean  SHA-256 2d16c9c86010fda82b82bd0c87cbc24a27920e3a44c781166e8b774583960a9f
+
+PauliTiling.cardX  [Classical.choice, Quot.sound, propext]
+PauliTiling.restore  [Quot.sound, propext]
+PauliTiling.switch  [Quot.sound, propext]
+PauliTiling.tiles  [Classical.choice, Quot.sound, propext]
+PauliTiling.all64_spec  [Quot.sound, propext]
+PauliTiling.separated  [Quot.sound, propext]
+PauliTiling.spans0  [Quot.sound, propext]
+PauliTiling.aperiodic0  [Quot.sound, propext]
+PauliTiling.twist0  [propext]
+PauliTiling.origin0  [propext]
+PauliTiling.spans1  [Quot.sound, propext]
+PauliTiling.aperiodic1  [Quot.sound, propext]
+PauliTiling.twist1  [propext]
+PauliTiling.origin1  [propext]
+PauliTiling.signZero  [propext]
+PauliTiling.zx  [Quot.sound, propext]
+PauliTiling.xz  [Quot.sound, propext]
+PauliTiling.chi_zero  [Classical.choice, Quot.sound, propext]
+PauliTiling.chi_plus  [Classical.choice, Quot.sound, propext]
+PauliTiling.chi_cases  [Classical.choice, Quot.sound, propext]
+PauliTiling.chi_nontriv  [Classical.choice, Quot.sound, propext]
+PauliTiling.chi_sum  [Classical.choice, Quot.sound, propext]
+PauliTiling.norm_z  [Classical.choice, Quot.sound, propext]
+PauliTiling.unit_psi  [Classical.choice, Quot.sound, propext]
+PauliTiling.reduce_amp  [Classical.choice, Quot.sound, propext]
+PauliTiling.piece_le  [Classical.choice, Quot.sound, propext]
+PauliTiling.miss  [Classical.choice, Quot.sound, propext]
+PauliTiling.shifted_lt  [Classical.choice, Quot.sound, propext]
+PauliTiling.diagonal  [Classical.choice, Quot.sound, propext]
+PauliTiling.both_diag  [Classical.choice, Quot.sound, propext]
+PauliTiling.diag_minus  [Classical.choice, Quot.sound, propext]
+PauliTiling.twisted_minus  [Classical.choice, Quot.sound, propext]
+PauliTiling.cancelled  [Classical.choice, Quot.sound, propext]
+PauliTiling.diagonal_lt  [Classical.choice, Quot.sound, propext]
+PauliTiling.absent  [Classical.choice, Quot.sound, propext]
+PauliTiling.both_shift  [Classical.choice, Quot.sound, propext]
+PauliTiling.disjoint  [Classical.choice, Quot.sound, propext]
+PauliTiling.peak_lt  [Classical.choice, Quot.sound, propext]
+PauliTiling.witness  [Classical.choice, Quot.sound, propext]
+PauliTiling.no_positive_constant  [Classical.choice, Quot.sound, propext]
+
+4 proof modules, one aggregate import, 40 theorems.
+Exit status 0.

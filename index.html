@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disjoint Pauli spectra with vanishing peaks · Zirun Nie</title>
+<meta name="description" content="Counterexamples to Ye’s unified Λ-disjointness conjecture. Three pure states in every qubit count m ≥ 12 have zero pairwise overlap off the Pauli identity and peaks O(2^(−m/2)). Includes a Lean proof at m = 12.">
+<meta name="citation_title" content="Disjoint Pauli spectra with vanishing peaks">
+<meta name="citation_author" content="Nie, Zirun">
+<meta name="citation_publication_date" content="2026/12/17">
+<meta name="citation_pdf_url" content="https://ghoulrabbit.github.io/disjoint-pauli-spectra/paper.pdf">
+<meta name="citation_technical_report_institution" content="Qiuzhen College, Tsinghua University">
+<link rel="canonical" href="https://ghoulrabbit.github.io/disjoint-pauli-spectra/">
+<style>
+body{max-width:45rem;margin:4.5rem auto;padding:0 1.35rem;font:1.18rem/1.63 Georgia,serif;color:#161a25;background:white}h1,h2{font-weight:500;line-height:1.13;letter-spacing:-.025em}h1{font-size:clamp(2.25rem,6vw,3.35rem);margin:0 0 .5em}h2{font-size:1.63rem;margin:1.5em 0 .55em}header p,footer,nav{font:1rem/1.65 system-ui,sans-serif;color:#475266}nav{display:flex;gap:.6rem 1.3rem;flex-wrap:wrap;margin:1.7rem 0;padding:1rem 0;border-block:1px solid #cbd1d9}a{color:#115180;text-underline-offset:.23em}footer{margin:2.5rem 0}footer p{overflow-wrap:anywhere}[lang=zh]{line-height:1.95}</style>
+</head><body>
+<header><h1>Disjoint Pauli spectra with vanishing peaks</h1>
+<p>Zirun Nie · Qiuzhen College, Tsinghua University<br>17 December 2026 · Version 1.0</p></header>
+<nav><a href="paper.pdf">Read PDF</a><a href="https://github.com/GhoulRabbit/disjoint-pauli-spectra/tree/v1.0">Version 1.0</a><a href="https://github.com/GhoulRabbit/disjoint-pauli-spectra/blob/v1.0/paper.tex">LaTeX</a><a href="https://github.com/GhoulRabbit/disjoint-pauli-spectra/tree/v1.0/lean">Lean</a><a href="CITATION.cff">Citation</a><a href="https://github.com/GhoulRabbit/disjoint-pauli-spectra/blob/v1.0/checks.txt">Arithmetic checks</a></nav>
+<main>
+<h2>Can zero overlap force a unit peak?</h2>
+<p>Suppose two pure states have no common nonidentity Pauli expectation different from zero. Must one state be stabilized by a nonidentity Pauli or have a transposed Pauli amplitude of modulus one?</p>
+<p><strong>No.</strong> In 12 qubits, there are three states with pairwise C = 0 and largest squared peak Λ = 1/16. For every m ≥ 12 there are triples with peaks tending to zero as O(2<sup>−m/2</sup>). This refutes <a href="https://github.com/LingyeNBird/asymptotic-multiqubit-magic/blob/67ba604a38a0d52b3bfa2cc7adcfa16279914311/paper/main.pdf">Zhaoting Ye’s Conjecture 1</a> (equation 6.4, page 34). The general optimum in <a href="https://openquantumproblems.com/p/E28">Open Quantum Problem E28</a> is a separate question.</p>
+<h2>The geometry of the examples</h2>
+<p>Every sum of a point from each of two different supports gives a different binary string. This leaves the phases free. A square root of a quadratic sign controls the transposed coefficients. In the cubic extension case, a small overlap averaged over a finite set of phases forces squared distance at most that overlap from a flat state on a maximal totally singular affine space. The factor one is sharp.</p>
+<section lang="zh"><h2>泡利谱在单位元以外互不相交，能否推出某个峰值为一？</h2>
+<p>12 个量子比特上，三个纯态两两满足 C = 0，普通峰值与转置峰值的最大值仅为 1/16。这给出了 Ye 的统一峰值与不交性猜想的反例。每个 m ≥ 12 都有这样的三元组，峰值随量子比特数增加而趋零。</p>
+<p>两份计算基支持的大小乘积恰好等于空间维数时，出现反例的起点是 10 个量子比特。正文也说明了这些例子的四阶矩为何仍然很大。</p></section>
+<h2>Citation</h2>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:.94rem">@techreport{Nie2026Disjoint,
+  author = {Nie, Zirun},
+  title = {Disjoint {Pauli} spectra with vanishing peaks},
+  institution = {Qiuzhen College, Tsinghua University},
+  year = {2026},
+  note = {Version 1.0, 17 December 2026},
+  url = {https://github.com/GhoulRabbit/disjoint-pauli-spectra/tree/v1.0}
+}</pre></main>
+<footer><p>In the <a href="https://github.com/GhoulRabbit/disjoint-pauli-spectra/blob/v1.0/lean/README.md">Lean proof</a>, 40 theorems yield a concrete twelve-qubit counterexample with Λ &lt; 1. The <a href="https://github.com/GhoulRabbit/disjoint-pauli-spectra/blob/v1.0/check_instance.py">arithmetic check</a> gives 1/16. The paper proves the general statements.</p>
+<p>Astra, an OpenAI AI assistant, identified the problem, found the constructions and proofs, compared them with the literature, wrote the manuscript, and implemented and ran the arithmetic and Lean checks.</p></footer>
+</body></html>

@@ -1,0 +1,16 @@
+slopes (1, 59, 58)
+every cross shift has one representation
+slope 1: 1008 shifts, 1008 diagonal modes, transpose Walsh magnitudes {0: 1728, 8: 1792, 16: 576}, peak 1/16
+slope 59: 1008 shifts, 1008 diagonal modes, transpose Walsh magnitudes {0: 1728, 8: 1792, 16: 576}, peak 1/16
+slope 58: 1008 shifts, 1008 diagonal modes, transpose Walsh magnitudes {0: 1728, 8: 1792, 16: 576}, peak 1/16
+pairwise excess 0, common peak 1/16, exact checks passed
+All packed tables agree with Six.lean.
+m=12: ordinary 1/16, transpose 1/16
+m=13: ordinary 1/16, transpose 1/16
+m=14: ordinary 1/16, transpose 1/16
+m=15: ordinary 1/4, transpose 1/4
+m=16: ordinary 1/4, transpose 1/4
+m=17: ordinary 1/4, transpose 1/4
+m=18: ordinary 1/4, transpose 1/4
+m=19: ordinary 1/4, transpose 1/4
+All 4096 cubic shifts and the phase-lift checks passed.
